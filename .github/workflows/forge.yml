@@ -1,0 +1,65 @@
+name: Forge pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Forge action to run"
+        type: choice
+        required: true
+        default: whoami
+        options:
+          - whoami
+          - lint
+          - register
+          - deploy-dev
+          - install-dev
+          - deploy-prod
+
+permissions:
+  contents: write
+
+jobs:
+  forge:
+    runs-on: ubuntu-latest
+    env:
+      FORGE_EMAIL: ruisuskill@gmail.com
+      FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+      FORGE_DISABLE_ANALYTICS: "1"
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install Forge CLI (pinned)
+        run: npm install -g @forge/cli@16.0.0
+      - name: Auth check
+        run: forge whoami
+      - name: Lint
+        if: inputs.action == 'lint'
+        run: forge lint
+      - name: Register app
+        if: inputs.action == 'register'
+        run: forge register "Issue Brief" --non-interactive -y
+      - name: Commit registered app ID
+        if: inputs.action == 'register'
+        run: |
+          if ! git diff --quiet manifest.yml; then
+            git config user.name "ruisuskill"
+            git config user.email "ruisuskill@gmail.com"
+            git add manifest.yml
+            git commit -m "Register Forge app (real app ID)"
+            git push
+          else
+            echo "manifest.yml unchanged"
+          fi
+      - name: Deploy to development
+        if: inputs.action == 'deploy-dev'
+        run: forge deploy --non-interactive -e development
+      - name: Install on dev site
+        if: inputs.action == 'install-dev'
+        run: forge install --non-interactive -e development -s ruisuskill-dev.atlassian.net -p Jira --confirm-scopes
+      - name: Deploy to production
+        if: inputs.action == 'deploy-prod'
+        run: forge deploy --non-interactive -e production

@@ -1,0 +1,26 @@
+modules:
+  jira:issuePanel:
+    - key: issue-brief-panel
+      resource: main
+      render: native
+      resolver:
+        function: resolver
+      title: Issue Brief
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+    tunnel:
+      port: 3000
+app:
+  runtime:
+    name: nodejs22.x
+  # Placeholder only. Replaced with the real app ID during registration
+  # (see hidden_files/accounts-handoff.md in the goal workspace).
+  id: ari:cloud:ecosystem::app/00000000-0000-4000-8000-000000000000
+permissions:
+  scopes:
+    - read:jira-work
