@@ -41,7 +41,7 @@ jobs:
         run: forge lint
       - name: Register app
         if: inputs.action == 'register'
-        run: forge register "Issue Brief" --non-interactive -y
+        run: forge register "Issue Brief" --non-interactive -y -s d33e0cf5-2fb0-43e9-a11f-6892e5e7c89c
       - name: Commit registered app ID
         if: inputs.action == 'register'
         run: |
