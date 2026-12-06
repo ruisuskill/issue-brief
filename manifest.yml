@@ -18,9 +18,7 @@ resources:
 app:
   runtime:
     name: nodejs22.x
-  # Placeholder only. Replaced with the real app ID during registration
-  # (see hidden_files/accounts-handoff.md in the goal workspace).
-  id: ari:cloud:ecosystem::app/00000000-0000-4000-8000-000000000000
+  id: ari:cloud:ecosystem::app/94d8b458-b450-41c7-a3b1-922e951d4fd0
 permissions:
   scopes:
     - read:jira-work
