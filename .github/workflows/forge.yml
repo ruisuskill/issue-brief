@@ -34,6 +34,8 @@ jobs:
           node-version: "24"
       - name: Install Forge CLI (pinned)
         run: npm install -g @forge/cli@16.0.0
+      - name: Install app dependencies
+        run: npm ci --no-audit --no-fund
       - name: Auth check
         run: forge whoami
       - name: Lint
