@@ -14,6 +14,7 @@ on:
           - register
           - deploy-dev
           - install-dev
+          - upgrade-dev
           - deploy-prod
 
 permissions:
@@ -62,6 +63,9 @@ jobs:
       - name: Install on dev site
         if: inputs.action == 'install-dev'
         run: forge install --non-interactive -e development -s ruisuskill-dev.atlassian.net -p Jira --confirm-scopes
+      - name: Upgrade installation on dev site
+        if: inputs.action == 'upgrade-dev'
+        run: forge install --upgrade --non-interactive -e development -s ruisuskill-dev.atlassian.net -p Jira --confirm-scopes
       - name: Deploy to production
         if: inputs.action == 'deploy-prod'
         run: forge deploy --non-interactive -e production

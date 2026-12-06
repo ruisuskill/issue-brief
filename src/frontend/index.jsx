@@ -8,6 +8,7 @@ import ForgeReconciler, {
   SectionMessage,
   Spinner,
   Stack,
+  Strong,
   Text,
 } from '@forge/react';
 import { events, invoke } from '@forge/bridge';
@@ -170,9 +171,9 @@ function App() {
           {brief.linkGroups.map((group) => (
             <Stack key={group.relation} space="space.100">
               <Text>
-                <strong>
+                <Strong>
                   {group.relation}: {group.done} of {group.total} done
-                </strong>
+                </Strong>
               </Text>
               {group.items.slice(0, MAX_ITEMS_PER_GROUP).map((item) => (
                 <IssueLine key={item.key} item={item} />
