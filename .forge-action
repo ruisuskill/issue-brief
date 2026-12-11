@@ -1,2 +1,2 @@
-site-provision
-run 2026-12-11 check demo site status
+deploy-install-demo
+run 2026-12-11 deploy dev and install on demo site

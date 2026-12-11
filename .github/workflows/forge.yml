@@ -31,6 +31,7 @@ on:
           - deploy-prod
           - site-provision
           - install-demo
+          - deploy-install-demo
           - upgrade-demo
           - forge-help
           - logs-dev
@@ -101,6 +102,13 @@ jobs:
                 timeout 900 forge site provision < /dev/null
                 ;;
               install-demo) forge install --demo-site --non-interactive -e development -p Jira --confirm-scopes ;;
+              deploy-install-demo)
+                forge deploy --non-interactive -e development
+                echo "--- install on demo site ---"
+                forge install --demo-site --non-interactive -e development -p Jira --confirm-scopes
+                echo "--- installations ---"
+                forge install list
+                ;;
               upgrade-demo) forge install --upgrade --demo-site --non-interactive -e development -p Jira --confirm-scopes ;;
               forge-help)
                 forge site --help
