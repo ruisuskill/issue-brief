@@ -18,11 +18,10 @@ modules:
       function: mcp-brief
       actionVerb: GET
       description: >
-        When a user asks about the readiness, blockers, subtask progress or
-        status summary of a specific Jira issue, use this tool with the
-        issue key (for example DEMO-2). It returns an explainable readiness
-        score (0-100) with itemised deductions, the unresolved blockers,
-        subtask progress, and a plain-language brief of what to do first.
+        Use when a user asks about the readiness, blockers, subtask
+        progress or status of a specific Jira issue. Given an issue key
+        (e.g. DEMO-2), returns a 0-100 readiness score with deductions,
+        unresolved blockers and a brief.
       inputs:
         issueKey:
           title: Issue key
