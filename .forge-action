@@ -1,2 +1,2 @@
-site-provision
-run 2026-12-11 provision demo site for MCP bonus work
+lint
+run 2026-12-11 lint rovo manifest on cli 16.1.0
