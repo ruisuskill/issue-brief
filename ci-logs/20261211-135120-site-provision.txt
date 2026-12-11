@@ -1,0 +1,21 @@
+=== action: site-provision ===
+16.1.0
+Logged in as rui su (ruisuskill@gmail.com)
+Account ID: 712020:823a4a1e-4687-4d94-b424-029f25620d10
+Usage: forge site provision [options]
+
+provision a demo site for development and testing
+
+Options:
+  --verbose          enable verbose mode
+  --non-interactive  run the command without input prompts
+  -h, --help         display help for command
+--- provisioning ---
+✔ You already have a demo site. Here are its details:
+
+┌────────────────┬──────────────────────────────────────┬────────┬────────────┐
+│ Site name      │ Site URL                             │ Status │ Expires    │
+├────────────────┼──────────────────────────────────────┼────────┼────────────┤
+│ one-atlas-avkb │ https://one-atlas-avkb.atlassian.net │ active │ 2027-03-11 │
+└────────────────┴──────────────────────────────────────┴────────┴────────────┘
+=== forge exit code: 0 ===
