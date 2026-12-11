@@ -1,2 +1,2 @@
-deploy-install-demo
-run 2026-12-11 deploy dev and install on demo site
+deploy-prod
+run 2026-12-11 deploy production with MCP tool after browser verification passed
