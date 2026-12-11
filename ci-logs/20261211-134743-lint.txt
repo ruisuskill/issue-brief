@@ -1,0 +1,15 @@
+=== action: lint ===
+16.1.0
+Logged in as rui su (ruisuskill@gmail.com)
+Account ID: 712020:823a4a1e-4687-4d94-b424-029f25620d10
+The linter checks the app code for known errors. Warnings are issues you should fix, but they won't stop the app code from building.
+Press Ctrl+C to cancel.
+
+/home/runner/work/issue-brief/issue-brief/manifest.yml
+1:0     error    must NOT have more than 255 characters  MANIFEST_INVALID_RULE
+
+15:2    error    action required properties are 'function, description, actionType, key' or 'function, description, actionVerb, key' or 'endpoint, description, actionVerb, key' or 'endpoint, description, actionType, key'  MANIFEST_INVALID_RULE
+
+X 2 issues (2 errors, 0 warnings, 0 approvals)
+  Issues found are not automatically fixable with forge lint.
+=== forge exit code: 1 ===

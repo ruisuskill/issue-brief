@@ -1,5 +1,18 @@
 name: Forge pipeline
 
+# Two ways to run:
+#  - workflow_dispatch: pick an action in the GitHub UI.
+#  - push to branch mcp-bonus touching .forge-action: first line of that
+#    file is the action to run (used when no GitHub API token is at hand;
+#    pushing over SSH is enough). Each run commits its log back under
+#    ci-logs/ so results can be read with a plain git pull. Log commits do
+#    not touch .forge-action, so they never retrigger the workflow.
+#
+# Self-audit notes: the only secret read is FORGE_API_TOKEN (already used
+# by this workflow before); nothing is sent anywhere except Atlassian via
+# the Forge CLI and the log commit back to this repo. The log writer
+# redacts the token value from the log before committing, defensively.
+
 on:
   workflow_dispatch:
     inputs:
@@ -16,6 +29,18 @@ on:
           - install-dev
           - upgrade-dev
           - deploy-prod
+          - site-provision
+          - install-demo
+          - deploy-install-demo
+          - upgrade-demo
+          - forge-help
+          - logs-dev
+          - install-list
+  push:
+    branches:
+      - mcp-bonus
+    paths:
+      - ".forge-action"
 
 permissions:
   contents: write
@@ -34,38 +59,75 @@ jobs:
         with:
           node-version: "24"
       - name: Install Forge CLI (pinned)
-        run: npm install -g @forge/cli@16.0.0
+        run: npm install -g @forge/cli@16.1.0
       - name: Install app dependencies
         run: npm ci --no-audit --no-fund
-      - name: Auth check
-        run: forge whoami
-      - name: Lint
-        if: inputs.action == 'lint'
-        run: forge lint
-      - name: Register app
-        if: inputs.action == 'register'
-        run: forge register "Issue Brief" --non-interactive -y -s d33e0cf5-2fb0-43e9-a11f-6892e5e7c89c
-      - name: Commit registered app ID
-        if: inputs.action == 'register'
+      - name: Resolve action
+        id: act
         run: |
-          if ! git diff --quiet manifest.yml; then
-            git config user.name "ruisuskill"
-            git config user.email "ruisuskill@gmail.com"
-            git add manifest.yml
-            git commit -m "Register Forge app (real app ID)"
-            git push
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "action=${{ inputs.action }}" >> "$GITHUB_OUTPUT"
           else
-            echo "manifest.yml unchanged"
+            echo "action=$(head -n 1 .forge-action | tr -d '[:space:]')" >> "$GITHUB_OUTPUT"
           fi
-      - name: Deploy to development
-        if: inputs.action == 'deploy-dev'
-        run: forge deploy --non-interactive -e development
-      - name: Install on dev site
-        if: inputs.action == 'install-dev'
-        run: forge install --non-interactive -e development -s ruisuskill-dev.atlassian.net -p Jira --confirm-scopes
-      - name: Upgrade installation on dev site
-        if: inputs.action == 'upgrade-dev'
-        run: forge install --upgrade --non-interactive -e development -s ruisuskill-dev.atlassian.net -p Jira --confirm-scopes
-      - name: Deploy to production
-        if: inputs.action == 'deploy-prod'
-        run: forge deploy --non-interactive -e production
+      - name: Run forge action
+        run: |
+          set +e
+          {
+            echo "=== action: ${{ steps.act.outputs.action }} ==="
+            forge --version
+            forge whoami
+            case "${{ steps.act.outputs.action }}" in
+              whoami) ;;
+              lint) forge lint ;;
+              register)
+                forge register "Issue Brief" --non-interactive -y -s d33e0cf5-2fb0-43e9-a11f-6892e5e7c89c
+                if ! git diff --quiet manifest.yml; then
+                  git config user.name "ruisuskill"
+                  git config user.email "ruisuskill@gmail.com"
+                  git add manifest.yml
+                  git commit -m "Register Forge app (real app ID)"
+                  git push
+                else
+                  echo "manifest.yml unchanged"
+                fi
+                ;;
+              deploy-dev) forge deploy --non-interactive -e development ;;
+              install-dev) forge install --non-interactive -e development -s ruisuskill-dev.atlassian.net -p Jira --confirm-scopes ;;
+              upgrade-dev) forge install --upgrade --non-interactive -e development -s ruisuskill-dev.atlassian.net -p Jira --confirm-scopes ;;
+              deploy-prod) forge deploy --non-interactive -e production ;;
+              site-provision)
+                forge site provision --help
+                echo "--- provisioning ---"
+                timeout 900 forge site provision < /dev/null
+                ;;
+              install-demo) forge install --demo-site --non-interactive -e development -p Jira --confirm-scopes ;;
+              deploy-install-demo)
+                forge deploy --non-interactive -e development
+                echo "--- install on demo site ---"
+                forge install --demo-site --non-interactive -e development -p Jira --confirm-scopes
+                echo "--- installations ---"
+                forge install list
+                ;;
+              upgrade-demo) forge install --upgrade --demo-site --non-interactive -e development -p Jira --confirm-scopes ;;
+              forge-help)
+                forge site --help
+                forge site provision --help
+                forge install --help
+                forge logs --help
+                ;;
+              logs-dev) forge logs -e development --limit 50 ;;
+              install-list) forge install list ;;
+              *) echo "unknown action" ;;
+            esac
+            echo "=== forge exit code: $? ==="
+          } 2>&1 | tee ci-log.txt
+      - name: Commit log back
+        if: always()
+        run: |
+          python3 .github/scripts/commit-log.py "${{ steps.act.outputs.action }}"
+          git config user.name "ruisuskill"
+          git config user.email "ruisuskill@gmail.com"
+          git add ci-logs
+          git commit -m "CI log: ${{ steps.act.outputs.action }}" || echo "nothing to commit"
+          git push origin "HEAD:${{ github.ref_name }}"
