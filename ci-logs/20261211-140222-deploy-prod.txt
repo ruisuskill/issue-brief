@@ -1,0 +1,27 @@
+=== action: deploy-prod ===
+16.1.0
+Logged in as rui su (ruisuskill@gmail.com)
+Account ID: 712020:823a4a1e-4687-4d94-b424-029f25620d10
+Deploying your app to the production environment.
+Press Ctrl+C to cancel.
+
+Running forge lint...
+No issues found.
+
+Deploying Issue Brief to production...
+
+ℹ Packaging app files
+ℹ Uploading app
+ℹ Validating manifest
+ℹ Deploying to environment
+
+✔ Deployed
+
+Deployed Issue Brief to the production environment.
+To install on a site that you're an admin of, run forge install.
+To install on any other site, generate an installation link in the developer console and share it with the site admin: https://developer.atlassian.com/console/myapps/94d8b458-b450-41c7-a3b1-922e951d4fd0/manage/distribution
+
+ℹ The version of your app [2.1.0] that was just deployed to [production] is eligible for the Runs on Atlassian program.
+
+To know more about Runs on Atlassian, go to https://go.atlassian.com/runs-on-atlassian.
+=== forge exit code: 0 ===
