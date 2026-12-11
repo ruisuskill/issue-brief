@@ -225,4 +225,44 @@ function buildBrief(issue, now) {
   };
 }
 
-module.exports = { buildBrief, analyseLinks, analyseSubtasks, priorityRank };
+
+/**
+ * Shape a brief for the Rovo MCP tool result: the same facts the panel
+ * shows, as a compact JSON-friendly object plus a plain-language summary
+ * an agent can relay verbatim. Pure and deterministic, like buildBrief.
+ */
+function summariseBrief(brief) {
+  const deductionText = brief.deductions.length
+    ? brief.deductions.map((d) => `-${d.points} ${d.reason}`).join('; ')
+    : 'no deductions';
+  const summaryText =
+    `${brief.issueKey} "${brief.summary}" is ${brief.statusName}. ` +
+    `Readiness ${brief.score}/100 (${brief.band}; ${deductionText}). ` +
+    brief.brief.join(' ');
+  return {
+    issueKey: brief.issueKey,
+    summary: brief.summary,
+    status: brief.statusName,
+    priority: brief.priorityName,
+    assignee: brief.assigneeName,
+    dueDate: brief.dueDate,
+    readinessScore: brief.score,
+    band: brief.band,
+    deductions: brief.deductions,
+    unresolvedBlockers: brief.blockers.map((b) => ({
+      key: b.key,
+      summary: b.summary,
+      status: b.statusName,
+      priority: b.priorityName,
+    })),
+    subtasks: {
+      total: brief.subtasks.total,
+      done: brief.subtasks.done,
+      remaining: brief.subtasks.remaining.map((s) => s.key),
+    },
+    brief: brief.brief,
+    summaryText,
+  };
+}
+
+module.exports = { buildBrief, summariseBrief, analyseLinks, analyseSubtasks, priorityRank };

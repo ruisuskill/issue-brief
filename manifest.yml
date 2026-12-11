@@ -7,9 +7,33 @@ modules:
         function: resolver
       title: Issue Brief
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  rovo:mcp:
+    - key: issue-brief-mcp
+      name: Issue Brief MCP
+      tools:
+        - get-issue-brief
+  action:
+    - key: get-issue-brief
+      name: Get issue brief
+      function: mcp-brief
+      actionVerb: GET
+      description: >
+        When a user asks about the readiness, blockers, subtask progress or
+        status summary of a specific Jira issue, use this tool with the
+        issue key (for example DEMO-2). It returns an explainable readiness
+        score (0-100) with itemised deductions, the unresolved blockers,
+        subtask progress, and a plain-language brief of what to do first.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key, for example DEMO-2
   function:
     - key: resolver
       handler: index.handler
+    - key: mcp-brief
+      handler: mcp.getIssueBriefTool
 resources:
   - key: main
     path: src/frontend/index.jsx
@@ -19,6 +43,14 @@ app:
   runtime:
     name: nodejs22.x
   id: ari:cloud:ecosystem::app/94d8b458-b450-41c7-a3b1-922e951d4fd0
+  rovo:
+    tag: brief
+    description: Jira issue readiness score, blockers and brief for any ticket
+    keywords:
+      - jira
+      - readiness
+      - blockers
+      - brief
 permissions:
   scopes:
     - read:jira-work

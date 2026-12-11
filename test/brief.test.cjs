@@ -165,3 +165,36 @@ test('blockers are ordered by priority, then key', () => {
   );
   assert.match(brief.brief[0], /PROJ-8/);
 });
+
+const { summariseBrief } = require('../src/brief');
+
+test('summariseBrief shapes the MCP tool result with a relayable summary', () => {
+  const issue = {
+    key: 'PROJ-10',
+    fields: {
+      summary: 'Ship the thing',
+      status: status('In Progress', 'indeterminate'),
+      priority: { name: 'High' },
+      duedate: '2026-12-05',
+      assignee: null,
+      updated: '2026-12-06T08:00:00.000+0000',
+      subtasks: [linkedIssue('PROJ-13', 'Sub C', 'To Do', 'new', 'High')],
+      issuelinks: [
+        {
+          type: { name: 'Blocks', inward: 'is blocked by', outward: 'blocks' },
+          inwardIssue: linkedIssue('PROJ-1', 'Blocker open', 'In Progress', 'indeterminate', 'High'),
+        },
+      ],
+    },
+  };
+
+  const result = summariseBrief(buildBrief(issue, NOW));
+
+  assert.equal(result.issueKey, 'PROJ-10');
+  assert.equal(result.unresolvedBlockers.length, 1);
+  assert.equal(result.unresolvedBlockers[0].key, 'PROJ-1');
+  assert.deepEqual(result.subtasks, { total: 1, done: 0, remaining: ['PROJ-13'] });
+  assert.match(result.summaryText, /PROJ-10 "Ship the thing" is In Progress\./);
+  assert.match(result.summaryText, /Readiness \d+\/100/);
+  assert.match(result.summaryText, /Start with PROJ-1/);
+});

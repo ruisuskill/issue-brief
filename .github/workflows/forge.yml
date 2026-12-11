@@ -58,7 +58,7 @@ jobs:
         with:
           node-version: "24"
       - name: Install Forge CLI (pinned)
-        run: npm install -g @forge/cli@16.0.0
+        run: npm install -g @forge/cli@16.1.0
       - name: Install app dependencies
         run: npm ci --no-audit --no-fund
       - name: Resolve action
