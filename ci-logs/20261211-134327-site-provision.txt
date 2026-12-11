@@ -1,0 +1,28 @@
+=== action: site-provision ===
+16.0.0
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 16.0.0 to 16.1.0.
+
+Logged in as rui su (ruisuskill@gmail.com)
+Account ID: 712020:823a4a1e-4687-4d94-b424-029f25620d10
+Usage: forge site provision [options]
+
+provision a demo site for development and testing
+
+Options:
+  --verbose          enable verbose mode
+  --non-interactive  run the command without input prompts
+  -h, --help         display help for command
+--- provisioning ---
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 16.0.0 to 16.1.0.
+
+Provisioning your demo site...
+
+ℹ You can press Ctrl+C to stop watching — provisioning will continue in the background.
+ℹ Status: RUNNING
+
+✔ Still provisioning — continuing in the background.
+
+Provisioning timed out. You can close this window — the job will continue in the background.
+=== forge exit code: 0 ===
