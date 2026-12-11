@@ -1,0 +1,50 @@
+=== action: deploy-install-demo ===
+16.1.0
+Logged in as rui su (ruisuskill@gmail.com)
+Account ID: 712020:823a4a1e-4687-4d94-b424-029f25620d10
+Deploying your app to the development environment.
+Press Ctrl+C to cancel.
+
+Running forge lint...
+No issues found.
+
+Deploying Issue Brief to development...
+
+ℹ Packaging app files
+ℹ Uploading app
+ℹ Validating manifest
+ℹ Deploying to environment
+
+✔ Deployed
+
+Deployed Issue Brief to the development environment.
+
+ℹ The version of your app [2.2.0] that was just deployed to [development] is eligible for the Runs on Atlassian program.
+
+To know more about Runs on Atlassian, go to https://go.atlassian.com/runs-on-atlassian.
+--- install on demo site ---
+
+Installing your app onto an Atlassian site.
+Press Ctrl+C to cancel.
+
+Your app will be installed with the following scopes:
+- read:jira-work
+
+WARNING: You are about to install a development app to a production site. If you do not intend to test your app, we strongly recommend that you deploy your app to production and install the production version instead.
+Installing your app in Jira on to development...
+✔ Install in Jira complete!
+
+Your app in the development environment is now installed in Jira on one-atlas-avkb.atlassian.net. You can install the app into other Atlassian apps by running the forge install command again.
+--- installations ---
+
+Showing all the current installations and connections for your app.
+┌──────────────────────────────────────┬─────────────┬──────────────┬────────────────────────────────────┬─────────┬────────────┐
+│ Installation ID                      │ Environment │ Installed in │ Connected to                       │ Version │ Status     │
+├──────────────────────────────────────┼─────────────┼──────────────┼────────────────────────────────────┼─────────┼────────────┤
+│ a5fc79b8-99ba-4054-9727-994e517f08a6 │ development │ Site         │ one-atlas-avkb.atlassian.net: Jira │ 2       │ Up-to-date │
+├──────────────────────────────────────┼─────────────┼──────────────┼────────────────────────────────────┼─────────┼────────────┤
+│ bfca0c18-c0e0-4429-8108-29f872607b80 │ development │ Site         │ ruisuskill-dev.atlassian.net: Jira │ 2       │ Up-to-date │
+└──────────────────────────────────────┴─────────────┴──────────────┴────────────────────────────────────┴─────────┴────────────┘
+
+View the full list in the developer console: https://developer.atlassian.com/console/myapps/94d8b458-b450-41c7-a3b1-922e951d4fd0/monitoring/installations
+=== forge exit code: 0 ===
